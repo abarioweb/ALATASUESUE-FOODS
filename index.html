@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0f172a">
+
+<title>Alatasuesue Meals</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0f172a;
+  --accent:#c59d5f;
+  --light:#f8fafc;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Inter,sans-serif;
+  background:var(--light);
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#fff;
+  display:flex;
+  justify-content:space-between;
+  padding:1rem 8%;
+  z-index:1000;
+  border-bottom:1px solid #eee;
+}
+
+nav ul{
+  display:flex;
+  gap:1.5rem;
+  list-style:none;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:1.8rem;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:600px;
+}
+
+.hero h1{
+  font-size:3rem;
+}
+
+.hero p{
+  margin-top:10px;
+  margin-bottom:20px;
+}
+
+/* WhatsApp button FIXED visibility */
+.btn{
+  display:inline-block;
+  padding:14px 25px;
+  background:#25D366;
+  color:white;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* MENU */
+section{
+  padding:5rem 8%;
+}
+
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:2rem;
+}
+
+.menu-item{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  padding-bottom:1rem;
+}
+
+.menu-item img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+
+.menu-item h3,p,.price{
+  padding:0 1rem;
+}
+
+.price{
+  color:var(--accent);
+  font-weight:bold;
+}
+
+/* FOOTER SPECIAL SECTION */
+.bottom-foods{
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:3rem 2rem;
+}
+
+.bottom-foods h2{
+  margin-bottom:10px;
+}
+
+.bottom-foods p{
+  color:#cbd5e1;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.hero h1{font-size:2rem;}
+
+nav ul{
+  display:none;
+  position:absolute;
+  top:60px;
+  right:0;
+  background:white;
+  flex-direction:column;
+  width:200px;
+  padding:1rem;
+}
+
+nav ul.active{
+  display:flex;
+}
+
+.menu-toggle{
+  display:block;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<h2>
+  <img src="alatasuesue.jpeg" alt="" height="100px">
+</h2>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<ul id="nav">
+<li><a href="#menu">Menu</a></li>
+<li><a href="#extra">Extras</a></li>
+</ul>
+</nav>
+
+<!-- HERO WITH VIDEO -->
+<section class="hero">
+
+<video autoplay muted loop playsinline>
+<source src="food.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+<h1>Good Food, Good Mood</h1>
+<p>Order your favorite meals directly on WhatsApp</p>
+
+<a class="btn" href="https://wa.me/2348141948754?text=Hello%20I%20want%20to%20order%20food">
+Order on WhatsApp
+</a>
+</div>
+
+</section>
+
+<!-- MENU (20 ITEMS READY) -->
+<section id="menu">
+<h2 style="text-align:center;margin-bottom:30px;">Our Menu</h2>
+
+<div class="menu">
+
+<!-- ITEM 1 -->
+<div class="menu-item"><img src="jollofrice.jpeg"><h3></h3><p>Classic Nigerian Jollof</p><p class="price">₦0</p></div>
+
+<!-- ITEM 2 -->
+<div class="menu-item"><img src="friedrice.jpeg"><h3>Fried Rice</h3><p> Fried rice</p><p class="price">₦0</p></div>
+
+<!-- ITEM 3 -->
+<div class="menu-item"><img src="grilledchicken.jpeg"><h3>Chicken</h3><p>Grilled spicy chicken</p><p class="price">₦0</p></div>
+
+<!-- ITEM 4 -->
+<div class="menu-item"><img src="beef.jpeg"><h3>Beef Stew</h3><p>Rich tomato stew</p><p class="price">₦0</p></div>
+
+<!-- ITEM 5 -->
+<div class="menu-item"><img src="carribean rice.jpeg"><h3>Carribean Rice</h3><p></p><p class="price">₦0</p></div>
+
+<!-- ITEM 6 -->
+<div class="menu-item"><img src="Grilledturkey.jpeg"><h3>Grilled Turkey</h3><p></p><p class="price">₦0</p></div>
+
+<!-- ITEM 7 -->
+<div class="menu-item"><img src="eggfriedrice.jpeg"><h3>Egg Fried Rice</h3><p></p><p class="price">₦0</p></div>
+
+<!-- ITEM 8 -->
+<div class="menu-item"><img src="shawarma.jpeg"><h3>Chicken Shawarma</h3><p>Street style shawarma</p><p class="price">₦0</p></div>
+
+<!-- ITEM 9 -->
+<div class="menu-item"><img src="specialrice.jpeg"><h3>Special Rice</h3><p></p><p class="price">₦0</p></div>
+
+<!-- ITEM 10 -->
+<div class="menu-item"><img src="coconutrice.jpeg"><h3>Coconut Rice</h3><p></p><p class="price">₦0</p></div>
+
+<!-- ITEM 11 -->
+<div class="menu-item"><img src="whiteyamandeggsauce.jpeg"><h3>White Yam</h3><p>With Egg Sauce</p><p class="price">₦0</p></div>
+
+<!-- ITEM 12 -->
+<div class="menu-item"><img src="moimoi.jpeg"><h3>Moi Moi</h3><p>Steamed bean cake</p><p class="price">₦0</p></div>
+
+<!-- ITEM 13 -->
+<div class="menu-item"><img src="amala.jpeg"><h3>Amala</h3><p>With ewedu and gbegeri soup</p><p class="price">₦0</p></div>
+
+<!-- ITEM 14 -->
+<div class="menu-item"><img src="ofada.jpeg"><h3>Ofada Rice</h3><p>Local spicy rice</p><p class="price">₦0</p></div>
+
+<!-- ITEM 15 -->
+<div class="menu-item"><img src="https://via.placeholder.com/300"><h3>Goat Meat</h3><p></p><p class="price">₦0</p></div>
+
+<!-- ITEM 16 -->
+<div class="menu-item"><img src="https://via.placeholder.com/300"><h3>Fish Grill</h3><p>Grilled tilapia</p><p class="price">₦0</p></div>
+
+<!-- ITEM 17 -->
+<div class="menu-item"><img src="spaghetti.jpeg"><h3>Spaghetti</h3><p>Stir fry</p><p class="price">₦0</p></div>
+
+<!-- ITEM 18 -->
+<div class="menu-item"><img src="https://via.placeholder.com/300"><h3>Ice Cream</h3><p>Cold dessert</p><p class="price">₦0</p></div>
+
+<!-- ITEM 19 -->
+<div class="menu-item"><img src="https://via.placeholder.com/300"><h3>Fruit Salad</h3><p>Fresh fruits mix</p><p class="price">₦0</p></div>
+
+<!-- ITEM 20 -->
+<div class="menu-item"><img src="https://via.placeholder.com/300"><h3>Soft Drinks</h3><p>Cold beverages</p><p class="price">₦0</p></div>
+
+</div>
+</section>
+
+<!-- EXTRA / “SWER-SWER FOODS” SECTION -->
+<section id="extra" class="bottom-foods">
+<h2>Extra / Special Foods</h2>
+<p>All special meals, combos & seasonal foods will be added here.</p>
+</section>
+
+<!-- FOOTER -->
+<footer style="text-align:center;padding:2rem;background:#020617;color:white;">
+© 2026 Alatasuesue Meals
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
